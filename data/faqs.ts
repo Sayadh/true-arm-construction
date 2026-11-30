@@ -1,3 +1,4 @@
+import { priceGuides, priceLabel } from './pricing'
 import type { FaqCategory, FaqCategoryId, FaqItem } from '../types'
 
 export const faqCategories: FaqCategory[] = [
@@ -419,6 +420,16 @@ export const faqs: FaqItem[] = [
   },
 
   // ── Pricing (numbers mirror data/pricing.ts; keep them in sync)
+  {
+    id: 'price-what-charge',
+    category: 'estimates',
+    featured: true,
+    question: 'How much does True Arm Construction charge?',
+    answer: [
+      `We publish our starting prices: ${priceGuides.map((p) => `${p.title.toLowerCase()} ${priceLabel(p)}${p.qualifier ? ` (${p.qualifier.toLowerCase()})` : ''}`).join('; ')}.`,
+      'Bathrooms, tile, windows, and other services are priced by estimate. Every estimate is free: we visit, take measurements, discuss the project, and give you a written quote. See the [pricing page](/pricing).'
+    ]
+  },
   {
     id: 'price-starting-meaning',
     category: 'estimates',

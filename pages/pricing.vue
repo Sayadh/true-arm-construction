@@ -9,7 +9,7 @@ const title = 'Painting & Remodeling Prices in Sacramento, CA'
 const description =
   'Starting prices for painting, kitchen updates, room additions, flooring, wood fences, and small repairs in Sacramento, CA. Free written estimates.'
 const path = pricingPath
-const faqItems = faqsByIds(['price-starting-meaning', 'price-wall-area', 'price-kitchen-update', 'price-flooring-labor', 'free-estimates'])
+const faqItems = faqsByIds(['price-what-charge', 'price-starting-meaning', 'price-wall-area', 'price-kitchen-update', 'price-flooring-labor', 'free-estimates'])
 
 usePageSeo({ title, description, path })
 useJsonLd([

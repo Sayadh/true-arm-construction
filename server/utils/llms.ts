@@ -45,6 +45,8 @@ export function llmsTxt(base: string): string {
     '',
     `> ${company.name} is a licensed Class B general contractor (CA License #${company.license.number}) serving ${areaNames()}, California. Its lead service is painting: interior, exterior, cabinet, and commercial painting and deck and fence staining, as an EPA Lead-Safe Certified Firm. It also remodels kitchens and bathrooms, builds room additions, installs flooring and tile, builds and repairs fences and gates, replaces and repairs windows, builds gazebos, and handles drywall, dry rot, and handyman repairs for residential and commercial properties. Estimates are free.`,
     '',
+    `It publishes its starting prices: ${priceGuides.map((p) => `${p.title.toLowerCase()} ${priceLabel(p)}${p.qualifier ? ` (${p.qualifier.toLowerCase()})` : ''}`).join('; ')}. Free on-site estimates include measurements and a written quote. Full list: ${base}${pricingPath}`,
+    '',
     '## Key facts',
     ...facts(base),
     '',
@@ -72,6 +74,7 @@ export function llmsTxt(base: string): string {
     `- [Contact](${base}/contact): phone, text, and social profiles`,
     '',
     '## Answers',
+    `- [Pricing](${base}${pricingPath}): published starting prices and how estimates work`,
     `- [FAQ](${base}/faq): permits, costs, timelines, contracts, and estimates in Sacramento`
   )
   for (const r of publishedResources) out.push(`- [${r.title}](${base}/resources/${r.slug}): ${r.description}`)

@@ -3,11 +3,74 @@ import type { ResourceArticle } from '../types'
 /**
  * Homeowner guides. Publish only substantive, reviewed articles.
  * Planned topics (not yet written, not published):
- *  - How much does it cost to paint a house in Sacramento? (waiting for the owner's price ranges)
  *  - Choosing materials for a tile installation project
  *  - What to consider before planning a room addition
  */
 export const resources: ResourceArticle[] = [
+  {
+    // Prices quoted here mirror data/pricing.ts (painting from $1.50 per sq ft of wall surface). Keep in sync.
+    // Market ranges are attributed to their sources and dated; re-check them when updating.
+    slug: 'cost-to-paint-house-sacramento',
+    title: 'How much does it cost to paint a house in Sacramento?',
+    description:
+      'What painting costs in Sacramento, how painters measure a job, what raises or lowers the price, and our starting price of $1.50 per sq ft of wall surface.',
+    published: true,
+    publishedOn: '2026-11-30',
+    readingMinutes: 6,
+    relatedServices: ['interior-painting', 'exterior-painting', 'commercial-painting'],
+    body: [
+      {
+        heading: 'The short answer',
+        paragraphs: [
+          'At True Arm Construction, painting starts from $1.50 per square foot of paintable wall surface. Your exact price is set in a free written estimate after we see the walls.',
+          'For comparison, published cost guides list professional interior painting at about $1.50 to $3.00 per square foot of wall area ([Inch Calculator, 2026](https://www.inchcalculator.com/room-painting-cost-guide/)), and $2 to $6 per square foot ([Angi, 2025](https://www.angi.com/articles/how-much-does-it-cost-paint-bedroom.htm)). Our starting price sits at the low end of those ranges.'
+        ]
+      },
+      {
+        heading: 'How painters measure a job',
+        paragraphs: [
+          'Most painters price by the surface they paint, not by the floor area of the home. That difference matters: the walls of a room are usually two to three times larger than its floor.',
+          'Example: a 12 by 12 foot bedroom with 8 foot ceilings has four walls of 12 by 8 feet, about 384 square feet of wall surface before doors and windows are subtracted. At our starting rate, the walls of that room start from about $576. Your written estimate lists exactly which surfaces are included.'
+        ]
+      },
+      {
+        heading: 'What raises the price',
+        list: [
+          'Preparation and repairs: patching drywall, fixing cracks, sanding glossy surfaces, replacing rotted trim',
+          'Big color changes, especially dark to light, which can need an extra coat or a primer',
+          'High ceilings, stairwells, and two-story exteriors that need ladders, planks, or lifts',
+          'Ceilings, trim, doors, and cabinets in addition to walls',
+          'Siding type outside: stucco, wood, and fiber cement each take different prep and coatings',
+          'Homes built before 1978, where lead-safe practices add containment and clean-up (see our [lead-safe painting guide](/resources/lead-safe-painting-homes-built-before-1978))',
+          'Furniture to move and rooms that must stay in use during the work'
+        ]
+      },
+      {
+        heading: 'What can lower the price',
+        list: [
+          'Painting several rooms, or the whole interior, in one project',
+          'Keeping the same or a similar color',
+          'Clearing small items and wall hangings before the crew arrives',
+          'Choosing colors and sheens before the start date, so the schedule does not stall',
+          'Scheduling exterior work for spring or fall (see the [best time to paint an exterior](/resources/best-time-to-paint-house-exterior-sacramento))'
+        ]
+      },
+      {
+        heading: 'Interior, exterior, and commercial painting',
+        paragraphs: [
+          'Interior work is mostly about prep and protection: patching, masking, and covering floors and furniture. Exterior work adds washing, scraping, caulking, and repairing weathered wood, and depends on the weather. Commercial jobs are often scheduled in phases or after hours so a business can stay open.',
+          'All three start from the same $1.50 per square foot of wall surface, and each estimate spells out the surfaces, prep, primer, and number of coats.'
+        ]
+      },
+      {
+        heading: 'Getting an exact price',
+        paragraphs: [
+          'A price per square foot is a starting point. The exact number comes after a short visit: we look at the surfaces, take measurements, talk through colors and timing, and send a written quote. The estimate is free.',
+          'See all of our [starting prices](/pricing), learn more about [house painting in Sacramento](/painting), or [request a free painting estimate](/painting#quote).'
+        ]
+      }
+    ]
+  },
   {
     slug: 'cabinet-painting-vs-replacement',
     title: 'Cabinet painting vs replacement: how to decide',
