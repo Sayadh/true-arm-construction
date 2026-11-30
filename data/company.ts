@@ -15,7 +15,7 @@ export const company: CompanyConfig = {
   domain: 'truearmconstruction.com',
   tagline: 'Built around your vision. Built to last.',
   description:
-    'Residential and commercial construction, remodeling, and property improvement services in Sacramento, California.',
+    'Interior and exterior painting, remodeling, and property improvement services for homes and businesses in Sacramento, California.',
 
   primaryArea: { city: 'Sacramento', region: 'California', regionCode: 'CA', country: 'US' },
 

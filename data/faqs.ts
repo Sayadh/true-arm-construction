@@ -1,4 +1,7 @@
-import { priceGuides, priceLabel } from './pricing'
+import { priceGuides, priceLabel, priceById, formatPrice } from './pricing'
+
+// Starting prices used inside answers, read from data/pricing.ts so the FAQs never drift from it
+const P = (id: string) => formatPrice(priceById(id)?.from ?? 0)
 import type { FaqCategory, FaqCategoryId, FaqItem } from '../types'
 
 export const faqCategories: FaqCategory[] = [
@@ -276,7 +279,7 @@ export const faqs: FaqItem[] = [
     question: 'What affects the cost of a kitchen remodel?',
     answer: [
       'The biggest factors are whether the layout changes, the type and number of cabinets, countertop material, and whether plumbing, gas, or electrical lines move. Flooring, backsplash, lighting, and the condition of walls and subfloor after demolition also play a part. Your estimate is based on your kitchen and your selections.',
-      'Kitchen updates such as cabinet refinishing, countertops, backsplash, and fixtures start from $6,000. Full remodels are priced by estimate. See the [pricing page](/pricing).'
+      `Kitchen updates such as cabinet refinishing, countertops, backsplash, and fixtures start from ${P('kitchen')}. Full remodels are priced by estimate. See the [pricing page](/pricing).`
     ]
   },
   {
@@ -419,7 +422,7 @@ export const faqs: FaqItem[] = [
     ]
   },
 
-  // ── Pricing (numbers mirror data/pricing.ts; keep them in sync)
+  // ── Pricing (numbers come from data/pricing.ts via P())
   {
     id: 'price-what-charge',
     category: 'estimates',
@@ -443,15 +446,15 @@ export const faqs: FaqItem[] = [
     category: 'estimates',
     question: 'How is painting priced by wall surface?',
     answer: [
-      'Painting starts from $1.50 per square foot of paintable wall surface, not the floor area of the home. For example, a 12 by 12 foot room with 8 foot ceilings has about 384 square feet of wall surface before doors and windows are subtracted. The written estimate lists exactly which surfaces are included.'
+      `Painting starts from ${P('painting')} per square foot of paintable wall surface, not the floor area of the home. For example, a 12 by 12 foot room with 8 foot ceilings has about 384 square feet of wall surface before doors and windows are subtracted. The written estimate lists exactly which surfaces are included.`
     ]
   },
   {
     id: 'price-kitchen-update',
     category: 'estimates',
-    question: 'What can a kitchen update from $6,000 include?',
+    question: `What can a kitchen update from ${P('kitchen')} include?`,
     answer: [
-      'Kitchen updates start from $6,000 and cover work such as cabinet refinishing, new countertops, a backsplash, and new fixtures. A full remodel with new cabinets or a changed layout is priced by estimate.'
+      `Kitchen updates start from ${P('kitchen')} and cover work such as cabinet refinishing, new countertops, a backsplash, and new fixtures. A full remodel with new cabinets or a changed layout is priced by estimate.`
     ]
   },
   {
@@ -459,7 +462,7 @@ export const faqs: FaqItem[] = [
     category: 'estimates',
     question: 'Does the flooring price include materials?',
     answer: [
-      'No. Flooring installation starts from $2 per square foot for labor only. Flooring materials are priced separately, and the estimate shows both.'
+      `No. Flooring installation starts from ${P('flooring')} per square foot for labor only. Flooring materials are priced separately, and the estimate shows both.`
     ]
   },
 

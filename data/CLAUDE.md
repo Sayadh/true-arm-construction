@@ -20,7 +20,7 @@ Full how-to: [docs/CONTENT-GUIDE.md](../docs/CONTENT-GUIDE.md).
 | `projects.ts` | Case-study projects | Real projects only. `published: true` to show. |
 | `resources.ts` | Homeowner guides (`/resources/<slug>`) | General information, never legal/permit advice. |
 | `painting.ts` | Painting hub (`/painting`): copy, promises, process, quote form options | Lead service line. Services listed must exist in `services.ts`. |
-| `pricing.ts` | Owner-confirmed starting prices (`priceGuides`), `priceDisclaimer` | Drives `/pricing`, service pages, navigator, schema offers, llms.txt. Pricing FAQs in `faqs.ts` repeat the numbers: keep in sync. |
+| `pricing.ts` | Owner-confirmed starting prices (`priceGuides`), `priceDisclaimer` | Drives `/pricing`, service pages, navigator, schema offers, llms.txt. Pricing FAQs read the numbers from here (`P()` in `faqs.ts`). Guides in `resources.ts` quote them in text: update those by hand. |
 | `navigation.ts` | Menus, `estimatePath` | |
 
 ## Rules
