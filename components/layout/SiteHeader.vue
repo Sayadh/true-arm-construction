@@ -14,6 +14,7 @@ const megaButton = ref<HTMLButtonElement | null>(null)
 const mainLinks = [
   { label: 'Home', to: '/' },
   { label: 'Painting', to: '/painting' },
+  { label: 'Pricing', to: '/pricing' },
   { label: 'Our Projects', to: '/projects' },
   { label: 'Reviews', to: '/reviews' },
   { label: 'About Us', to: '/about' },

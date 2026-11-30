@@ -61,3 +61,12 @@ Add new entries at the top. Format: date, decision, why, consequences.
 - **Consequences:** No paint brands, warranties, prices, or durations until the owner confirms them.
   Painting estimate submissions fire `painting_quote_submit` (a lead/conversion event).
   Homepage photos in the spotlight are real jobs only (picked by work media id).
+
+### 2026-11 — Published starting prices
+- **Decision:** Show owner-confirmed "from" prices on `/pricing`, on the matching service pages,
+  on the painting hub, and on the homepage service finder. Everything else is "priced by estimate".
+- **Why:** Price anchors pre-qualify leads and answer the most-searched question ("how much does …
+  cost in Sacramento"). Kitchen is framed as "Kitchen updates from $6,000" so visitors don't expect
+  a full remodel at that price; painting is "per sq ft of wall surface" (not floor area).
+- **Rules:** Numbers live only in `data/pricing.ts` (plus the pricing FAQs). Always shown with the
+  disclaimer. JSON-LD uses `UnitPriceSpecification.minPrice` on Service offers and an OfferCatalog.

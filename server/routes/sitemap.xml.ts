@@ -11,6 +11,7 @@ export default defineEventHandler((event) => {
   const staticRoutes = [
     '/',
     '/painting',
+    '/pricing',
     '/services',
     '/reviews',
     '/about',

@@ -1,7 +1,8 @@
 import { company } from '~/data/company'
 import { enabledAreas } from '~/data/areas'
 import { enabledServices } from '~/data/services'
-import type { FaqItem, ResourceArticle, Service, ServiceArea } from '~/types'
+import { priceGuides, priceForService, pricingPath } from '~/data/pricing'
+import type { FaqItem, PriceGuide, ResourceArticle, Service, ServiceArea } from '~/types'
 
 /**
  * JSON-LD builders. Every value comes from verified central data.
@@ -135,7 +136,24 @@ export function webPageSchema(opts: { path: string; title: string; description: 
   }
 }
 
+/** Offer with a starting ("from") unit price, for a PriceGuide */
+export function priceOffer(p: PriceGuide, itemOffered: Json): Json {
+  return {
+    '@type': 'Offer',
+    itemOffered,
+    priceCurrency: 'USD',
+    priceSpecification: {
+      '@type': 'UnitPriceSpecification',
+      minPrice: p.from,
+      priceCurrency: 'USD',
+      unitText: p.unitText
+    },
+    url: absoluteUrl(pricingPath)
+  }
+}
+
 export function serviceSchema(service: Service): Json {
+  const price = priceForService(service.slug)
   return {
     '@type': 'Service',
     '@id': `${absoluteUrl(`/services/${service.slug}`)}#service`,
@@ -144,7 +162,21 @@ export function serviceSchema(service: Service): Json {
     description: service.metaDescription,
     url: absoluteUrl(`/services/${service.slug}`),
     provider: { '@id': orgId() },
-    areaServed: enabledAreas.map(cityNode)
+    areaServed: enabledAreas.map(cityNode),
+    ...(price ? { offers: priceOffer(price, { '@id': `${absoluteUrl(`/services/${service.slug}`)}#service` }) } : {})
+  }
+}
+
+/** Pricing page: every starting price as an offer catalog */
+export function pricingCatalogSchema(path: string): Json {
+  return {
+    '@type': 'OfferCatalog',
+    '@id': `${absoluteUrl(path)}#catalog`,
+    name: 'Starting prices',
+    url: absoluteUrl(path),
+    itemListElement: priceGuides.map((p) =>
+      priceOffer(p, { '@type': 'Service', name: p.title, url: absoluteUrl(p.href), provider: { '@id': orgId() } })
+    )
   }
 }
 

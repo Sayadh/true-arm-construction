@@ -5,6 +5,7 @@ import { areaPages, enabledAreas, areaNames } from '../../data/areas'
 import { faqs, faqCategories } from '../../data/faqs'
 import { reviewPlatforms, reviewTotals } from '../../data/reviews'
 import { publishedResources } from '../../data/resources'
+import { priceGuides, priceLabel, priceDisclaimer, pricingPath } from '../../data/pricing'
 
 /**
  * Plain-text files for AI assistants and LLM crawlers (llms.txt convention).
@@ -50,6 +51,10 @@ export function llmsTxt(base: string): string {
     '## Painting',
     `- [Painting in Sacramento](${base}${paintingHub.path}): ${paintingHub.metaDescription}`,
     '',
+    '## Starting prices',
+    `Source: ${base}${pricingPath}. ${priceDisclaimer}`,
+    ...priceGuides.map((p) => `- ${p.title}: ${priceLabel(p)}${p.qualifier ? ` (${p.qualifier.toLowerCase()})` : ''}. ${p.detail}`),
+    '',
     '## Services'
   ]
   for (const g of serviceGroups) {
@@ -82,6 +87,14 @@ export function llmsFullTxt(base: string): string {
     '',
     '## Key facts',
     ...facts(base),
+    '',
+    '## Starting prices',
+    '',
+    `URL: ${base}${pricingPath}`,
+    '',
+    priceDisclaimer,
+    '',
+    ...priceGuides.map((p) => `- ${p.title}: ${priceLabel(p)}${p.qualifier ? ` (${p.qualifier.toLowerCase()})` : ''}. ${p.detail}`),
     ''
   ]
   // Lead service line first

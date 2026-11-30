@@ -1,6 +1,13 @@
 <script setup lang="ts">
 import { ArrowRight, ChevronDown } from 'lucide-vue-next'
 import { navigatorChoices } from '~/data/planner'
+import { priceById, formatPrice } from '~/data/pricing'
+
+/** "Painting from $1.50 per sq ft of wall surface · …" for a card, if it has a starting price */
+const priceText = (id?: string) => {
+  const p = id ? priceById(id) : undefined
+  return p ? { lead: `${p.title} from`, amount: formatPrice(p.from), unit: p.qualifier ? `${p.unit} · ${p.qualifier}` : p.unit } : null
+}
 
 /**
  * Service finder. Direct choices are plain links (work without JS); choices
@@ -111,6 +118,9 @@ function recommend(service: string) {
             </span>
             <span class="relative mt-5 block text-lg font-bold leading-snug text-ink">{{ c.label }}</span>
             <span class="relative mt-1 block text-[0.9375rem] text-muted">{{ c.description }}</span>
+            <span v-if="priceText(c.priceId)" class="relative mt-3 block text-[0.8125rem] leading-snug text-muted">
+              {{ priceText(c.priceId)!.lead }} <strong class="text-[0.9375rem] font-bold text-bronze-dark">{{ priceText(c.priceId)!.amount }}</strong> {{ priceText(c.priceId)!.unit }}
+            </span>
 
             <span class="block min-h-[1.25rem] flex-1" aria-hidden="true" />
             <span class="relative flex items-center justify-between gap-3 border-t border-stone-300 pt-4">

@@ -9,6 +9,7 @@ import { mediaForService, serviceCover } from '~/data/work'
 import { estimatePath } from '~/data/navigation'
 import { paintingHub } from '~/data/painting'
 import { publishedCredentials } from '~/data/credentials'
+import { priceForService, formatPrice, pricingPath, priceDisclaimer } from '~/data/pricing'
 import type { Service } from '~/types'
 
 const route = useRoute()
@@ -30,6 +31,7 @@ const faqItems = (() => {
 })()
 // Painting services use the short painting quote form on the hub; everything else uses the planner.
 const isPainting = service.group === 'painting'
+const price = priceForService(service.slug)
 const epa = isPainting ? publishedCredentials.find((c) => c.id === 'epa-lead-safe') : undefined
 const estimateLink = isPainting ? `${paintingHub.path}?service=${service.slug}#quote` : `${estimatePath}?service=${service.slug}`
 const { track } = useAnalytics()
@@ -67,6 +69,10 @@ useJsonLd([
               <Phone :size="18" aria-hidden="true" /> {{ formatPhone(company.phone) }}
             </AppButton>
           </div>
+          <p v-if="price" class="mt-5 text-[0.9375rem] text-muted">
+            Starting from <strong class="text-ink">{{ formatPrice(price.from) }} {{ price.unit }}</strong><template v-if="price.qualifier"> ({{ price.qualifier.toLowerCase() }})</template>.
+            <NuxtLink :to="pricingPath" class="font-semibold text-ink underline decoration-bronze underline-offset-4">See pricing</NuxtLink>
+          </p>
           <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
             <LicenseTag />
             <NuxtLink v-if="epa" to="/licenses-certifications" class="group inline-flex items-center gap-3">
@@ -111,6 +117,15 @@ useJsonLd([
         </div>
         <aside class="lg:col-span-4 lg:col-start-9">
           <div class="rounded bg-ink p-7 text-stone lg:sticky lg:top-[calc(var(--header-offset)+1.5rem)]">
+            <div v-if="price" class="mb-6 border-b border-paper/15 pb-6">
+              <p class="text-sm font-semibold text-stone/70">Starting price</p>
+              <p class="mt-1 flex flex-wrap items-baseline gap-x-2">
+                <span class="font-display text-4xl font-extrabold leading-none text-paper [font-stretch:80%]">{{ formatPrice(price.from) }}</span>
+                <span class="text-[0.9375rem] font-semibold text-paper">{{ price.unit }}</span>
+              </p>
+              <p v-if="price.qualifier" class="mt-1 text-sm text-stone/70">{{ price.qualifier }}</p>
+              <p class="mt-3 text-[0.8125rem] leading-snug text-stone/60">{{ priceDisclaimer }}</p>
+            </div>
             <p class="text-lg font-bold text-paper">Free estimate</p>
             <p class="mt-2 text-[0.9375rem] text-stone/75">{{ isPainting ? 'A short form: what needs painting, roughly how much, and how to reach you.' : `Tell us about your ${service.shortName.toLowerCase()} project in a few short steps. Skip anything you are not sure about.` }}</p>
             <ul class="mt-5 space-y-2 text-[0.9375rem]">

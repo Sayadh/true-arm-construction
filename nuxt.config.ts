@@ -93,6 +93,7 @@ export default defineNuxtConfig({
       routes: [
         '/',
         '/painting',
+        '/pricing',
         '/sitemap.xml',
         '/robots.txt',
         '/llms.txt',

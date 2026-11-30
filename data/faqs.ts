@@ -110,7 +110,7 @@ export const faqs: FaqItem[] = [
     question: 'What factors affect bathroom remodeling costs?',
     answer: [
       'The biggest factors are whether the layout changes (moving a toilet, shower, or vanity means moving plumbing), the size and type of shower, your tile and fixture selections, and the condition of what is behind the existing finishes. Permit requirements and electrical or ventilation updates also affect the total.',
-      'We do not publish standard prices because two bathrooms of the same size can differ a lot in scope. Your estimate is based on your room and your choices.'
+      'We do not list a starting price for bathrooms because two bathrooms of the same size can differ a lot in scope. Your estimate is based on your room and your choices. Starting prices for other services are on our [pricing page](/pricing).'
     ]
   },
   {
@@ -274,7 +274,8 @@ export const faqs: FaqItem[] = [
     featured: true,
     question: 'What affects the cost of a kitchen remodel?',
     answer: [
-      'The biggest factors are whether the layout changes, the type and number of cabinets, countertop material, and whether plumbing, gas, or electrical lines move. Flooring, backsplash, lighting, and the condition of walls and subfloor after demolition also play a part. Your estimate is based on your kitchen and your selections.'
+      'The biggest factors are whether the layout changes, the type and number of cabinets, countertop material, and whether plumbing, gas, or electrical lines move. Flooring, backsplash, lighting, and the condition of walls and subfloor after demolition also play a part. Your estimate is based on your kitchen and your selections.',
+      'Kitchen updates such as cabinet refinishing, countertops, backsplash, and fixtures start from $6,000. Full remodels are priced by estimate. See the [pricing page](/pricing).'
     ]
   },
   {
@@ -414,6 +415,40 @@ export const faqs: FaqItem[] = [
     question: 'Does a gazebo need to be anchored?',
     answer: [
       'Yes. A hardtop roof catches a lot of wind, and an unanchored gazebo can shift or tip. On concrete we use concrete anchors at each post; on a deck we fasten into the framing.'
+    ]
+  },
+
+  // ── Pricing (numbers mirror data/pricing.ts; keep them in sync)
+  {
+    id: 'price-starting-meaning',
+    category: 'estimates',
+    question: 'What do your starting prices mean?',
+    answer: [
+      'A starting price is where a straightforward job of that type begins. It is not a quote. Your price depends on the size of the job, the materials, and the condition of the site, and it is confirmed in a free written estimate after we see the project.'
+    ]
+  },
+  {
+    id: 'price-wall-area',
+    category: 'estimates',
+    question: 'How is painting priced by wall surface?',
+    answer: [
+      'Painting starts from $1.50 per square foot of paintable wall surface, not the floor area of the home. For example, a 12 by 12 foot room with 8 foot ceilings has about 384 square feet of wall surface before doors and windows are subtracted. The written estimate lists exactly which surfaces are included.'
+    ]
+  },
+  {
+    id: 'price-kitchen-update',
+    category: 'estimates',
+    question: 'What can a kitchen update from $6,000 include?',
+    answer: [
+      'Kitchen updates start from $6,000 and cover work such as cabinet refinishing, new countertops, a backsplash, and new fixtures. A full remodel with new cabinets or a changed layout is priced by estimate.'
+    ]
+  },
+  {
+    id: 'price-flooring-labor',
+    category: 'estimates',
+    question: 'Does the flooring price include materials?',
+    answer: [
+      'No. Flooring installation starts from $2 per square foot for labor only. Flooring materials are priced separately, and the estimate shows both.'
     ]
   },
 

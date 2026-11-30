@@ -5,6 +5,9 @@ import { paintingHub as hub } from '~/data/painting'
 import { getService } from '~/data/services'
 import { faqsByIds } from '~/data/faqs'
 import { publishedResources } from '~/data/resources'
+import { priceById, formatPrice } from '~/data/pricing'
+
+const paintPrice = priceById('painting')
 import { publishedCredentials } from '~/data/credentials'
 import { workMedia, mediaForService, coverImage } from '~/data/work'
 import type { Service, WorkMedia } from '~/types'
@@ -56,6 +59,10 @@ useJsonLd([
               <Phone :size="18" aria-hidden="true" /> {{ formatPhone(company.phone) }}
             </AppButton>
           </div>
+          <p v-if="paintPrice" class="mt-5 text-[0.9375rem] text-stone/75">
+            Painting from <strong class="text-paper">{{ formatPrice(paintPrice.from) }} {{ paintPrice.unit }}</strong>.
+            <NuxtLink to="/pricing" class="font-semibold text-paper underline decoration-bronze-light underline-offset-4">See pricing</NuxtLink>
+          </p>
           <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-paper/10 pt-6">
             <LicenseTag tone="dark" />
             <NuxtLink v-if="epa" to="/licenses-certifications" class="group inline-flex items-center gap-3">

@@ -20,6 +20,7 @@ Full how-to: [docs/CONTENT-GUIDE.md](../docs/CONTENT-GUIDE.md).
 | `projects.ts` | Case-study projects | Real projects only. `published: true` to show. |
 | `resources.ts` | Homeowner guides (`/resources/<slug>`) | General information, never legal/permit advice. |
 | `painting.ts` | Painting hub (`/painting`): copy, promises, process, quote form options | Lead service line. Services listed must exist in `services.ts`. |
+| `pricing.ts` | Owner-confirmed starting prices (`priceGuides`), `priceDisclaimer` | Drives `/pricing`, service pages, navigator, schema offers, llms.txt. Pricing FAQs in `faqs.ts` repeat the numbers: keep in sync. |
 | `navigation.ts` | Menus, `estimatePath` | |
 
 ## Rules
@@ -28,6 +29,7 @@ Full how-to: [docs/CONTENT-GUIDE.md](../docs/CONTENT-GUIDE.md).
 - **Slugs are URLs.** Renaming a service/area/resource slug changes its URL: add a 301 in
   `public/_redirects` and update every reference (`related`, `planner.ts`, `navigatorChoices`, FAQs).
 - **No fabricated facts** (reviews, ratings, years, counts, awards, insurance, warranties, prices).
+  Prices: only the owner's numbers in `pricing.ts`, always shown with `priceDisclaimer`.
   If something must be confirmed by the owner, leave it `null`/unpublished and add a
   `// TODO(client): …` comment plus a line in `docs/BUSINESS-CHECKLIST.md`.
 - **Stock images never go here** as project or work media. Only real job photos.

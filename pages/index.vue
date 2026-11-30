@@ -29,6 +29,11 @@ useJsonLd([
         <div class="mt-10">
           <ProjectNavigator />
         </div>
+        <p class="mt-6 text-[0.9375rem] text-muted">
+          Starting prices, not quotes.
+          <NuxtLink to="/pricing" class="font-semibold text-ink underline decoration-bronze underline-offset-4">See all starting prices</NuxtLink>
+          or get a free on-site estimate with a written quote.
+        </p>
       </div>
     </section>
 

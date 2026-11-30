@@ -381,3 +381,25 @@ export interface PaintingHub {
     timings: { value: string; label: string }[]
   }
 }
+
+/** A published starting price ("from $X"), confirmed by the owner. */
+export interface PriceGuide {
+  id: string
+  /** Card title, e.g. "Painting" */
+  title: string
+  icon: string
+  /** Lowest price in USD, used for display and schema */
+  from: number
+  /** Unit shown after the price, e.g. "per sq ft of wall surface" */
+  unit: string
+  /** Short schema unit text, e.g. "square foot of wall surface" */
+  unitText: string
+  /** Optional qualifier shown as a small tag, e.g. "Labor only" */
+  qualifier?: string
+  /** One or two sentences: what the starting price covers */
+  detail: string
+  /** Service pages that show this price (slugs from data/services.ts) */
+  services: string[]
+  /** Where "learn more" goes */
+  href: string
+}

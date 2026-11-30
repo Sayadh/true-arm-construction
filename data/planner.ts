@@ -180,6 +180,8 @@ export interface NavigatorChoice {
   /** Either a final service recommendation or follow-up choices */
   service?: string
   next?: { question: string; options: { label: string; service: string }[] }
+  /** Starting price shown on the card (id from data/pricing.ts) */
+  priceId?: string
 }
 
 export const navigatorChoices: NavigatorChoice[] = [
@@ -187,6 +189,7 @@ export const navigatorChoices: NavigatorChoice[] = [
     label: 'Paint my home or business',
     description: 'Interior, exterior, cabinets, staining',
     icon: 'PaintRoller',
+    priceId: 'painting',
     next: {
       question: 'What needs painting?',
       options: [
@@ -202,6 +205,7 @@ export const navigatorChoices: NavigatorChoice[] = [
     label: 'Remodel my kitchen or bath',
     description: 'Kitchens, bathrooms, full renovations',
     icon: 'Bath',
+    priceId: 'kitchen',
     next: {
       question: 'Which room?',
       options: [
@@ -211,11 +215,12 @@ export const navigatorChoices: NavigatorChoice[] = [
       ]
     }
   },
-  { label: 'Add a room', description: 'More living space for your home', icon: 'HousePlus', service: 'room-additions' },
+  { label: 'Add a room', description: 'More living space for your home', icon: 'HousePlus', service: 'room-additions', priceId: 'room-additions' },
   {
     label: 'Install new floors',
     description: 'Flooring, tile, epoxy, baseboards',
     icon: 'Layers',
+    priceId: 'flooring',
     next: {
       question: 'What kind of floor?',
       options: [
@@ -230,6 +235,7 @@ export const navigatorChoices: NavigatorChoice[] = [
     label: 'Fences, gates, or a gazebo',
     description: 'Build, replace, or repair',
     icon: 'Fence',
+    priceId: 'fences',
     next: {
       question: 'What are you building?',
       options: [
@@ -242,6 +248,7 @@ export const navigatorChoices: NavigatorChoice[] = [
     label: 'Repairs and small jobs',
     description: 'Drywall, dry rot, windows, handyman',
     icon: 'Wrench',
+    priceId: 'repairs',
     next: {
       question: 'What needs fixing?',
       options: [
