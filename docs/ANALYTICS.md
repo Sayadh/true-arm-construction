@@ -1,6 +1,8 @@
 # Analytics, conversions and Search Console
 
-Nothing is loaded until IDs are configured. All IDs come from environment variables (see `.env.example`) and are read in `plugins/analytics.client.ts` and `composables/useAnalytics.ts`.
+**Configured:** Google Tag Manager `GTM-M22DW7WN` is set as the default in `nuxt.config.ts` and loads on production builds only (branch `main`). GA4 and Google Ads tags are configured inside GTM.
+
+Nothing else is loaded until IDs are configured. All IDs come from environment variables (see `.env.example`) and are read in `plugins/analytics.client.ts` and `composables/useAnalytics.ts`.
 
 ## Options
 
@@ -23,11 +25,23 @@ Rebuild after changing any value.
 | `planner_start`, `planner_step` | Planner started / step changed |
 | `planner_submit` | Planner delivered successfully → also fires the Google Ads conversion |
 | `contact_form_start`, `contact_form_submit` | Contact form focused / delivered → submit also fires the Ads conversion |
+| `painting_quote_start`, `painting_quote_submit` | Painting quote form focused / delivered (`painting_type`) → submit also fires the Ads conversion |
 | `navigator_recommendation` | Service finder choice (`service` slug) |
+
+Every event also carries `page_path`. With GTM, a param that an event does not set is reset to `undefined` in the `dataLayer`, so a `label` from an earlier click never leaks into a later event.
 
 Events never include names, phone numbers, emails, ZIP codes, or message text.
 
-In GA4, mark `planner_submit` and `contact_form_submit` as key events. With GTM, create Custom Event triggers with the same names from the `dataLayer`.
+In GA4, mark `planner_submit`, `contact_form_submit` and `painting_quote_submit` as key events.
+
+### GTM container setup (`GTM-M22DW7WN`)
+
+1. **Google tag** (GA4 measurement ID `G-…`), trigger *Initialization – All Pages*. Leave GA4 Enhanced Measurement → "Page changes based on browser history events" on: the site is a single-page app after the first load.
+2. **Conversion Linker**, trigger *All Pages*.
+3. **Data Layer Variables** `label`, `service`, `page_path`, `painting_type` (Version 2).
+4. **GA4 Event tag**, event name `{{Event}}`, trigger: Custom Event, regex `^(phone_click|sms_click|email_click|estimate_cta_click|service_cta_click|contact_form_submit|planner_submit|painting_quote_submit|navigator_recommendation)$`, params from the variables above.
+5. **Google Ads Conversion tag** (conversion ID + label), trigger: Custom Event, regex `^(contact_form_submit|planner_submit|painting_quote_submit)$`. Optionally a second one for `phone_click`.
+6. Test with **Preview** (Tag Assistant) on https://truearmconstruction.com, then **Submit/Publish** the container. Nothing fires until the container is published.
 
 ## Consent
 

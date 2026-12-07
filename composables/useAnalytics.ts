@@ -31,6 +31,11 @@ declare global {
 
 const LEAD_EVENTS: AnalyticsEvent[] = ['contact_form_submit', 'planner_submit', 'painting_quote_submit']
 
+// GTM merges every dataLayer push into one data model, so a param from an earlier event
+// (e.g. `label: 'footer'`) would still be read by a later event that doesn't set it.
+// Every key pushed before is reset to undefined unless the current event sets it.
+const pushedKeys = new Set<string>()
+
 export function useAnalytics() {
   const config = useRuntimeConfig().public
 
@@ -44,7 +49,10 @@ export function useAnalytics() {
 
     if (config.gtmId) {
       window.dataLayer = window.dataLayer || []
-      window.dataLayer.push({ event, ...payload })
+      const reset: Record<string, undefined> = {}
+      for (const key of pushedKeys) if (!(key in payload)) reset[key] = undefined
+      Object.keys(payload).forEach((key) => pushedKeys.add(key))
+      window.dataLayer.push({ ...reset, event, ...payload })
     }
 
     if (config.ga4Id && typeof window.gtag === 'function') {

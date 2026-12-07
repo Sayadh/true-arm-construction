@@ -43,7 +43,9 @@ export default defineNuxtConfig({
       // Formspree form "True Arm website" (public by nature: it is visible in the browser). An env var overrides it.
       formEndpoint: process.env.NUXT_PUBLIC_FORM_ENDPOINT || 'https://formspree.io/f/xgaadkjb',
       // Analytics / verification. See docs/ANALYTICS.md
-      gtmId: process.env.NUXT_PUBLIC_GTM_ID || '',
+      // Google Tag Manager container "truearmconstruction.com" (public by nature). Loaded only on production
+      // builds (branch main) so preview branches don't pollute the data. An env var overrides it.
+      gtmId: process.env.NUXT_PUBLIC_GTM_ID || (siteMode === 'production' ? 'GTM-M22DW7WN' : ''),
       ga4Id: process.env.NUXT_PUBLIC_GA4_ID || '',
       googleAdsId: process.env.NUXT_PUBLIC_GOOGLE_ADS_ID || '',
       googleAdsLeadLabel: process.env.NUXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL || '',

@@ -22,7 +22,8 @@ Last reviewed: 2026-11-04.
 - [ ] **Testimonials:** real quotes (word for word, first name + last initial) → `testimonials`
 - [ ] **Privacy policy** reviewed by the owner → `pages/privacy-policy.vue`
 - [ ] **Google Ads:** destination for the former "New Construction" campaign (suggested `/services/room-additions`)
-- [ ] **Analytics IDs:** GA4 / GTM, Google Ads conversion ID + label → env vars (`docs/ANALYTICS.md`)
+- [x] **Google Tag Manager** `GTM-M22DW7WN` → `nuxt.config.ts` (2026-12-07)
+- [ ] **Inside GTM:** GA4 tag, Google Ads conversion tags for the lead events, Conversion Linker (`docs/ANALYTICS.md`)
 - [ ] **Search Console / Bing Webmaster** verification and sitemap submission (`docs/SEO.md`)
 - [ ] Public business address — only if the owner wants one shown → `address`
 - [x] Additional service cities (Elk Grove, Roseville, Folsom, Citrus Heights, Rancho Cordova, Davis, Rocklin) with city-specific pages → `data/areas.ts`

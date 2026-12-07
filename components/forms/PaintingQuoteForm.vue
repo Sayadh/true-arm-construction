@@ -114,7 +114,7 @@ const chip = (on: boolean) =>
         <MessageSquareText :size="20" class="mt-0.5 shrink-0 text-bronze-dark" aria-hidden="true" />
         <span>
           Have photos of the rooms or walls? Text them to
-          <a :href="`sms:${company.textPhone}`" class="font-semibold text-ink underline decoration-bronze underline-offset-4" @click="track('sms_click', { location: 'painting_quote_success' })">{{ formatPhone(company.textPhone) }}</a>
+          <a :href="`sms:${company.textPhone}`" class="font-semibold text-ink underline decoration-bronze underline-offset-4" @click="track('sms_click', { label: 'painting_quote_success' })">{{ formatPhone(company.textPhone) }}</a>
           with your name. It helps us prepare the estimate.
         </span>
       </p>
